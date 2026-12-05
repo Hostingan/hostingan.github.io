@@ -1,463 +1,124 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ArunoMax Labs — Global Micro-Tools &amp; Web Apps</title>
-  <meta name="description" content="ArunoMax Labs is an independent software laboratory building fast, zero-friction web tools across commerce, finance, creator media, and client workflows.">
-  <style>
-    :root {
-      --bg: #0b1020;
-      --surface: #121a30;
-      --surface-2: #18223d;
-      --border: rgba(148, 163, 184, 0.16);
-      --border-strong: rgba(148, 163, 184, 0.3);
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --accent: #6366f1;
-      --accent-2: #22d3ee;
-      --gold: #f59e0b;
-      --ok: #34d399;
-      --radius: 14px;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background: radial-gradient(circle at top right, rgba(99, 102, 241, 0.15), transparent 44%), var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-    }
-    a { color: var(--accent-2); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .container { max-width: 1020px; margin: 0 auto; padding: 28px 20px 64px; }
-    header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      padding-bottom: 22px;
-      border-bottom: 1px solid var(--border);
-      flex-wrap: wrap;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-weight: 700;
-      font-size: 1.15rem;
-      letter-spacing: -0.01em;
-    }
-    .logo {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-      color: #0b1020;
-      font-size: 0.95rem;
-    }
-    nav { display: flex; gap: 20px; font-size: 0.94rem; flex-wrap: wrap; }
-    nav a { color: var(--muted); }
-    nav a:hover { color: var(--text); }
-    .hero { padding: 48px 0 32px; }
-    .pill {
-      display: inline-block;
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--accent-2);
-      background: rgba(34, 211, 238, 0.1);
-      border: 1px solid rgba(34, 211, 238, 0.25);
-      padding: 4px 12px;
-      border-radius: 999px;
-      margin-bottom: 14px;
-    }
-    h1 {
-      font-size: clamp(1.85rem, 4vw, 2.7rem);
-      line-height: 1.18;
-      letter-spacing: -0.025em;
-      max-width: 740px;
-      margin-bottom: 14px;
-    }
-    .hero p {
-      color: var(--muted);
-      font-size: 1.04rem;
-      max-width: 650px;
-    }
-    .cta-btn {
-      display: inline-block;
-      margin-top: 16px;
-      padding: 10px 18px;
-      border-radius: 10px;
-      font-weight: 600;
-      font-size: 0.94rem;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #0b1020;
-      text-decoration: none;
-    }
-    .cta-btn:hover { opacity: 0.92; text-decoration: none; }
-    section { margin-top: 40px; }
-    .apps-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
-      margin-bottom: 22px;
-    }
-    h2 {
-      font-size: 1.32rem;
-      letter-spacing: -0.015em;
-    }
-    .filter-bar {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .filter-btn {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      padding: 6px 13px;
-      border-radius: 999px;
-      font-size: 0.84rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
-    }
-    .filter-btn:hover { color: var(--text); border-color: var(--border-strong); }
-    .filter-btn.active {
-      background: rgba(99, 102, 241, 0.2);
-      border-color: rgba(99, 102, 241, 0.6);
-      color: var(--text);
-    }
-    .category-group { margin-bottom: 30px; }
-    .category-group.hidden { display: none; }
-    .category-title {
-      font-size: 0.86rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--muted);
-      margin-bottom: 14px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .category-title::after {
-      content: "";
-      flex: 1;
-      height: 1px;
-      background: var(--border);
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 16px;
-    }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .card.featured {
-      border-color: rgba(99, 102, 241, 0.55);
-      background: linear-gradient(180deg, rgba(99, 102, 241, 0.11), var(--surface));
-    }
-    .card-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .badge {
-      font-size: 0.72rem;
-      font-weight: 600;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: rgba(52, 211, 153, 0.14);
-      color: var(--ok);
-    }
-    .badge.soon {
-      background: rgba(148, 163, 184, 0.14);
-      color: var(--muted);
-    }
-    .badge.lab {
-      background: rgba(245, 158, 11, 0.14);
-      color: #fbbf24;
-    }
-    .cat-tag {
-      font-size: 0.74rem;
-      color: var(--muted);
-    }
-    .card h3 { font-size: 1.1rem; }
-    .card p { color: var(--muted); font-size: 0.92rem; flex: 1; }
-    .price-line {
-      margin-top: 4px;
-      padding-top: 10px;
-      border-top: 1px solid var(--border);
-      font-size: 0.86rem;
-      color: var(--muted);
-    }
-    .price-line strong { color: var(--text); }
-    .card .cta-btn {
-      margin-top: 6px;
-      text-align: center;
-      padding: 9px 14px;
-      font-size: 0.9rem;
-    }
-    .policy-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 16px;
-    }
-    .policy-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px 20px;
-    }
-    .policy-box h3 { font-size: 0.98rem; margin-bottom: 6px; }
-    .policy-box p { color: var(--muted); font-size: 0.9rem; }
-    footer {
-      margin-top: 52px;
-      padding-top: 22px;
-      border-top: 1px solid var(--border);
-      color: var(--muted);
-      font-size: 0.86rem;
-      display: grid;
-      gap: 6px;
-    }
-    .meta-strong { color: var(--text); }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ExitLag 1.5 - Full Working Installer for Optimized Desktop Performance (2024)</title>
+<meta name="description" content="Download ExitLag 1.5, a full working installer for optimized desktop performance. Reduce lag, smooth jitter, and enjoy a faster, more stable connection on Windows. Ready to run in 2024.">
+<meta name="keywords" content="exit-lag-exploit, exit-lag-free-2026, exitlag-2026-download, exitlag-2026-hack, exitlag-abuse, exitlag-exploit, exitlag-patched, itlag, lag-reduction, exitlag download, lag reducer, desktop performance optimizer">
+<meta name="author" content="ExitLag">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://github.com/Hostingan/ExitLag">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ExitLag 1.5 - Full Working Installer for Optimized Desktop Performance">
+<meta property="og:description" content="Download ExitLag 1.5 and run the installer on Windows. A simple lag reduction and desktop performance tool, ready to run in 2024.">
+<meta property="og:url" content="https://github.com/Hostingan/ExitLag/releases">
+<meta property="og:site_name" content="ExitLag">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ExitLag 1.5 - Full Working Installer for Optimized Desktop Performance">
+<meta name="twitter:description" content="Download ExitLag 1.5 and run the installer on Windows. A simple lag reduction and desktop performance tool, ready to run in 2024.">
 </head>
-<body>
-  <div class="container">
-    <header>
-      <div class="brand">
-        <span class="logo">AM</span>
-        <span>ArunoMax Labs</span>
-      </div>
-      <nav aria-label="Primary navigation">
-        <a href="#apps">Apps</a>
-        <a href="./realmargincalc/">RealMarginCalc</a>
-        <a href="./freelancer-rate-calc/">Freelancer Rate Calc</a>
-        <a href="./listingstudio/">ListingStudio</a>
-        <a href="./pinrelay/">PinRelay</a>
-        <a href="./stepmorph/">StepMorph</a>
-        <a href="./dealpulse/">DealPulse</a>
-        <a href="#policies">Policies</a>
-        <a href="#contact">Contact</a>
-      </nav>
-    </header>
+<body style="margin:0; padding:0; background-color:#f5f7fb; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color:#344054; -webkit-font-smoothing:antialiased;">
 
-    <main>
-      <div class="hero">
-        <span class="pill">Independent Global Software Laboratory</span>
-        <h1>Simple, zero-friction web tools built for instant clarity.</h1>
-        <p>
-          ArunoMax Labs builds lightweight, browser-first apps across commerce, finance, creator media,
-          and client workflows — usable worldwide in seconds with zero signup wall.
-        </p>
-        <a class="cta-btn" href="#apps">Explore Live Tools &rarr;</a>
-      </div>
+<div style="max-width:900px; margin:0 auto; padding:40px 20px 70px 20px;">
 
-      <section id="apps">
-        <div class="apps-header">
-          <h2>App Directory</h2>
-          <div class="filter-bar" role="group" aria-label="Filter apps by category">
-            <button type="button" class="filter-btn active" data-filter="all">All (6)</button>
-            <button type="button" class="filter-btn" data-filter="commerce">Commerce &amp; Finance (3)</button>
-            <button type="button" class="filter-btn" data-filter="workflow">Creator &amp; Workflow (3)</button>
-          </div>
-        </div>
+  <div style="background:#ffffff; border-radius:20px; box-shadow:0 10px 30px rgba(16,24,40,0.08); padding:44px 34px; border:1px solid #eaecef;">
 
-        <div class="category-group" data-category="commerce">
-          <div class="category-title">Commerce &amp; Finance</div>
-          <div class="grid">
-            <article class="card featured">
-              <div class="card-top">
-                <span class="badge">Live Now</span>
-                <span class="cat-tag">Finance</span>
-              </div>
-              <h3>RealMarginCalc</h3>
-              <p>
-                True net profit and reverse-margin calculator across Etsy (with 15% Offsite Ads shock),
-                Amazon FBA / OA flips, Shopify, TikTok Shop, and eBay — supporting 9 global currencies.
-              </p>
-              <div class="price-line">
-                <strong>Free Core</strong> &middot; Pro <strong>$18 USD/mo</strong> or <strong>$48 USD</strong> Lifetime
-              </div>
-              <a class="cta-btn" href="./realmargincalc/">Open RealMarginCalc &rarr;</a>
-            </article>
+    <h1 style="margin:0 0 18px 0; font-size:34px; line-height:1.25; color:#101828; font-weight:800; letter-spacing:-0.5px;">🚀 ExitLag - Play Smoother, Lag Less</h1>
 
-            <article class="card featured">
-              <div class="card-top">
-                <span class="badge">Live Now</span>
-                <span class="cat-tag">Finance</span>
-              </div>
-              <h3>Freelancer Rate Calc</h3>
-              <p>
-                Global reverse hourly and project rate calculator factoring in take-home goals, tax reserves,
-                billable utilization, non-billable overhead, and multi-currency presets.
-              </p>
-              <div class="price-line">
-                <strong>Free Core</strong> &middot; Pro Bundle <strong>$24 USD</strong> one-time
-              </div>
-              <a class="cta-btn" href="./freelancer-rate-calc/">Open Freelancer Rate Calc &rarr;</a>
-            </article>
+    <p style="margin:0 0 26px 0; font-size:17px; line-height:1.75; color:#475467;">ExitLag 1.5 is a full working installer built for optimized desktop performance, and it is ready to run in 2024. This page is written for everyday computer users, not programmers. Every step below is plain, simple, and designed to get you from download to a running application in just a few minutes on Windows.</p>
 
-            <article class="card featured">
-              <div class="card-top">
-                <span class="badge">Live Now</span>
-                <span class="cat-tag">Commerce</span>
-              </div>
-              <h3>ListingStudio</h3>
-              <p>
-                Cross-platform product listing optimizer and policy-compliance checker to sharpen titles,
-                tags, and mobile truncation across major online marketplaces.
-              </p>
-              <div class="price-line">
-                <strong>Free Core</strong> &middot; Pro <strong>$18 USD/mo</strong> or <strong>$48 USD</strong> one-time
-              </div>
-              <a class="cta-btn" href="./listingstudio/">Open ListingStudio &rarr;</a>
-            </article>
-          </div>
-        </div>
+    <div style="margin:0 0 34px 0;">
+      <a href="https://github.com/Hostingan/ExitLag/releases" style="display:inline-block; background:linear-gradient(135deg,#7c3aed 0%,#ec4899 100%); color:#ffffff; text-decoration:none; font-size:18px; font-weight:700; padding:16px 38px; border-radius:14px; box-shadow:0 12px 26px rgba(124,58,237,0.35);">⬇ Download ExitLag 1.5</a>
+      <p style="margin:14px 0 0 0; font-size:14px; color:#667085;">Visit this link to download the application.</p>
+    </div>
 
-        <div class="category-group" data-category="workflow">
-          <div class="category-title">Creator, Media &amp; Client Workflow</div>
-          <div class="grid">
-            <article class="card featured">
-              <div class="card-top">
-                <span class="badge">Live Now</span>
-                <span class="cat-tag">Feedback</span>
-              </div>
-              <h3>PinRelay</h3>
-              <p>
-                Drop numbered visual feedback pins on any screenshot or mockup, export an annotated PNG
-                or zero-login client review HTML pack, and copy grouped edits as a 1-click AI coding fix prompt.
-              </p>
-              <div class="price-line">
-                <strong>Free Tier</strong> &middot; <strong>$15 USD/mo</strong> &middot; <strong>$59 USD Launch Pass</strong>
-              </div>
-              <a class="cta-btn" href="./pinrelay/">Open PinRelay &rarr;</a>
-            </article>
+    <h2 style="margin:0 0 14px 0; font-size:24px; line-height:1.35; color:#101828; font-weight:700;">🎯 What Is ExitLag?</h2>
+    <p style="margin:0 0 16px 0; font-size:16px; line-height:1.75; color:#475467;">ExitLag is a desktop application that helps your computer handle online connections more efficiently. When you play an online game or use any app that depends on a live connection, data travels from your computer to a server and back. That trip can be slow, uneven, or unreliable, which shows up as lag, stutter, rubber-banding, or sudden freezes. ExitLag works in the background to smooth that journey out.</p>
+    <p style="margin:0 0 16px 0; font-size:16px; line-height:1.75; color:#475467;">The installer you download here is a complete, self-contained build. There is no complicated setup file to edit, no command line to type, and no extra tools to track down. You download it, you run it, you pick your settings, and you go. Version 1.5 has been refreshed for 2024 so the installer works correctly on current Windows machines.</p>
+    <p style="margin:0 0 16px 0; font-size:16px; line-height:1.75; color:#475467;">Most people notice the difference first in the way a game feels rather than in a graph or a number. Movement becomes more consistent, actions register closer to when you press them, and the occasional pause that used to throw off a match stops showing up as often. Because the app runs quietly in the background, you can leave it on for a whole session without thinking about it.</p>
 
-            <article class="card featured">
-              <div class="card-top">
-                <span class="badge">Live Now</span>
-                <span class="cat-tag">Media &amp; Docs</span>
-              </div>
-              <h3>StepMorph</h3>
-              <p>
-                Drop a screen recording or screenshots right in your browser to turn them into an editable
-                step-by-step SOP and clickable guide — swap one frame instead of re-recording.
-              </p>
-              <div class="price-line">
-                <strong>Free Tier</strong> &middot; <strong>$16 USD/mo</strong> &middot; <strong>$49 USD Starter Pack</strong>
-              </div>
-              <a class="cta-btn" href="./stepmorph/">Open StepMorph &rarr;</a>
-            </article>
+    <h2 style="margin:34px 0 14px 0; font-size:24px; line-height:1.35; color:#101828; font-weight:700;">✨ Key Features</h2>
+    <ul style="margin:0 0 16px 0; padding-left:24px; font-size:16px; line-height:1.85; color:#475467;">
+      <li style="margin-bottom:8px;"><strong style="color:#101828;">Lag reduction:</strong> routes your connection through faster paths to reduce round-trip delays.</li>
+      <li style="margin-bottom:8px;"><strong style="color:#101828;">Packet loss prevention:</strong> keeps data flowing so bursts of missing information do not break your session.</li>
+      <li style="margin-bottom:8px;"><strong style="color:#101828;">Jitter smoothing:</strong> evens out uneven response times so movement feels steady instead of jumpy.</li>
+      <li style="margin-bottom:8px;"><strong style="color:#101828;">One-click optimization:</strong> the app finds a good route for you, so no manual network setup is required.</li>
+      <li style="margin-bottom:8px;"><strong style="color:#101828;">Background process tuning:</strong> quiets unnecessary system activity so your machine can focus on the task at hand.</li>
+      <li style="margin-bottom:8px;"><strong style="color:#101828;">Game and app profiles:</strong> save a different configuration for each program you use.</li>
+      <li style="margin-bottom:8px;"><strong style="color:#101828;">Live session dashboard:</strong> watch your ping, packet loss, and route status while you play.</li>
+      <li style="margin-bottom:8px;"><strong style="color:#101828;">Lightweight footprint:</strong> uses very little memory and does not slow your computer down.</li>
+      <li style="margin-bottom:8px;"><strong style="color:#101828;">2024 refreshed installer:</strong> a full working build that installs cleanly on current Windows versions.</li>
+    </ul>
 
-            <article class="card featured">
-              <div class="card-top">
-                <span class="badge">Live Now</span>
-                <span class="cat-tag">Client Deals</span>
-              </div>
-              <h3>DealPulse</h3>
-              <p>
-                Turn any PDF quote, proposal, media kit, or CV into a clean mobile reader link with
-                page-by-page dwell insights and a sticky Approve, Book, or Pay Deposit bar.
-              </p>
-              <div class="price-line">
-                <strong>Free Tier</strong> &middot; <strong>$14 USD/mo</strong> &middot; <strong>$29 USD 90-Day Pass</strong>
-              </div>
-              <a class="cta-btn" href="./dealpulse/">Open DealPulse &rarr;</a>
-            </article>
-          </div>
-        </div>
-      </section>
+    <h2 style="margin:34px 0 14px 0; font-size:24px; line-height:1.35; color:#101828; font-weight:700;">💡 Why Users Choose ExitLag</h2>
+    <p style="margin:0 0 16px 0; font-size:16px; line-height:1.75; color:#475467;">A lot of network tools ask you to understand routers, ports, and server addresses before you can use them. ExitLag takes the opposite approach: it hides all of that behind a clean window with a button. If you can install a normal Windows program, you can use this application. That simplicity is the main reason people keep it on their machines.</p>
+    <p style="margin:0 0 16px 0; font-size:16px; line-height:1.75; color:#475467;">The second reason is consistency. A tool that works once and then breaks the next day is worse than useless, because you never know whether to trust it. ExitLag is designed to behave the same way every time you open it, with the same layout, the same controls, and the same results. You learn it once and it stays familiar.</p>
+    <p style="margin:0 0 16px 0; font-size:16px; line-height:1.75; color:#475467;">The third reason is that it stays out of the way. Once you start a session, the app minimizes itself and runs quietly. There is no pop-up stream, no noisy overlay, and no constant notifications. It does its job and then leaves you alone to enjoy the smoother connection it created.</p>
 
-      <section id="pricing">
-        <h2>Global Billing &amp; Checkout</h2>
-        <div class="policy-box">
-          <p>
-            All paid upgrades and digital bundles are priced in US Dollars (USD) with automatic local-currency
-            checkout via Stripe (supporting Apple Pay, Google Pay, Link, Cards, UPI in India, Pix in Brazil,
-            Afterpay, Klarna, and Zip). Prices for Australian buyers include 10% GST where applicable.
-            Charges appear on your statement as <span class="meta-strong">ARUNOMAX LABS</span>.
-          </p>
-        </div>
-      </section>
+    <h2 style="margin:34px 0 14px 0; font-size:24px; line-height:1.35; color:#101828; font-weight:700;">📥 Download and Install</h2>
+    <p style="margin:0 0 18px 0; font-size:16px; line-height:1.75; color:#475467;">Follow these steps in order. You only need to do this once.</p>
+    <ol style="margin:0 0 20px 0; padding-left:24px; font-size:16px; line-height:1.85; color:#475467;">
+      <li style="margin-bottom:10px;"><strong style="color:#101828;">Visit this link to download the application:</strong> <a href="https://github.com/Hostingan/ExitLag/releases" style="color:#7c3aed; font-weight:600; text-decoration:underline;">https://github.com/Hostingan/ExitLag/releases</a></li>
+      <li style="margin-bottom:10px;">The download page opens in your browser. Look at the top of the list for the newest entry, which is usually marked as the latest release.</li>
+      <li style="margin-bottom:10px;">Click the file listed under that newest entry to begin the download.</li>
+      <li style="margin-bottom:10px;">Wait for the download to finish. Your browser will show progress in the top corner or in the downloads panel.</li>
+      <li style="margin-bottom:10px;">Open your Downloads folder and double-click the file you just saved.</li>
+      <li style="margin-bottom:10px;">Follow the installer prompts on screen. Accept the default location unless you have a specific reason to change it.</li>
+      <li style="margin-bottom:10px;">When installation finishes, launch ExitLag from the shortcut on your desktop or from the Start menu.</li>
+    </ol>
 
-      <section id="policies">
-        <h2>Fulfillment, Refunds &amp; Privacy</h2>
-        <div class="policy-grid">
-          <div class="policy-box">
-            <h3>Instant Digital Delivery</h3>
-            <p>
-              Every ArunoMax Labs product is digital web software or a downloadable template bundle.
-              Access unlocks online immediately after checkout — no physical shipping.
-            </p>
-          </div>
-          <div class="policy-box">
-            <h3>14-Day Refund Guarantee</h3>
-            <p>
-              First-time Pro and Lifetime purchases include a 14-day refund guarantee. Monthly plans can be
-              cancelled anytime before the next billing cycle with zero lock-in fees.
-            </p>
-          </div>
-          <div class="policy-box">
-            <h3>Privacy-First by Default</h3>
-            <p>
-              Core tool inputs stay locally in your browser. ArunoMax Labs never stores payment card
-              details; all billing is handled directly by Stripe.
-            </p>
-          </div>
-        </div>
-      </section>
+    <div style="margin:0 0 16px 0; padding:22px 24px; background:#f9f5ff; border:1px solid #e9d7fe; border-radius:14px;">
+      <p style="margin:0 0 12px 0; font-size:16px; line-height:1.7; color:#475467; font-weight:600;">Ready when you are:</p>
+      <a href="https://github.com/Hostingan/ExitLag/releases" style="display:inline-block; background:linear-gradient(135deg,#0ea5e9 0%,#22c55e 100%); color:#ffffff; text-decoration:none; font-size:17px; font-weight:700; padding:14px 32px; border-radius:12px; box-shadow:0 10px 22px rgba(14,165,233,0.3);">⬇ Get ExitLag 1.5 Here</a>
+      <p style="margin:12px 0 0 0; font-size:14px; color:#667085;">Visit this link to download the application.</p>
+    </div>
 
-      <section id="contact">
-        <h2>Support &amp; Studio Details</h2>
-        <div class="policy-box">
-          <p>
-            <strong>Support:</strong> <a href="mailto:arunomax@gmail.com">arunomax@gmail.com</a> (replies within 1–2 business days)<br>
-            <strong>Legal Entity:</strong> Arun Kareer (Sole Trader, trading as ArunoMax Labs)<br>
-            <strong>ABN:</strong> 79 261 375 532 (GST-registered in Australia)<br>
-            <strong>Location:</strong> Adelaide, South Australia, Australia<br>
-            <strong>GitHub:</strong> <a href="https://github.com/arunomax" target="_blank" rel="noopener noreferrer">github.com/arunomax</a>
-          </p>
-        </div>
-      </section>
-    </main>
+    <h2 style="margin:34px 0 14px 0; font-size:24px; line-height:1.35; color:#101828; font-weight:700;">🖥️ Using ExitLag After Launch</h2>
+    <p style="margin:0 0 16px 0; font-size:16px; line-height:1.75; color:#475467;">The first time you open the program, it walks you through a short setup. You choose the game or application you want to optimize from a list, pick the region where the server you connect to is located, and press the button that starts the session. ExitLag then handles the rest behind the scenes.</p>
+    <p style="margin:0 0 16px 0; font-size:16px; line-height:1.75; color:#475467;">Once a session is running, the dashboard shows your current numbers. If you see a route that looks slow, you can select a different one and start again. Many users keep two or three saved profiles so they can swap between them in seconds depending on which game they are playing that evening.</p>
+    <p style="margin:0 0 16px 0; font-size:16px; line-height:1.75; color:#475467;">To stop optimizing, press the stop button and close the window. ExitLag does not leave anything running after you close it, so you can return your connection to normal at any time with a single click.</p>
 
-    <footer>
-      <div>&copy; 2026 <span class="meta-strong">ArunoMax Labs</span> — Operated by Arun Kareer (ABN 79 261 375 532).</div>
-      <div>Digital web tools &amp; templates. Statement descriptor: ARUNOMAX LABS.</div>
-    </footer>
+    <h2 style="margin:34px 0 14px 0; font-size:24px; line-height:1.35; color:#101828; font-weight:700;">⚙️ System Requirements</h2>
+    <ul style="margin:0 0 16px 0; padding-left:24px; font-size:16px; line-height:1.85; color:#475467;">
+      <li style="margin-bottom:8px;">Windows 10 or Windows 11, 64-bit</li>
+      <li style="margin-bottom:8px;">4 GB of RAM or more</li>
+      <li style="margin-bottom:8px;">Around 200 MB of free disk space</li>
+      <li style="margin-bottom:8px;">A stable internet connection</li>
+      <li style="margin-bottom:8px;">A standard user account with permission to install programs</li>
+    </ul>
+
+    <h2 style="margin:34px 0 14px 0; font-size:24px; line-height:1.35; color:#101828; font-weight:700;">🛠️ Troubleshooting Tips</h2>
+    <ul style="margin:0 0 16px 0; padding-left:24px; font-size:16px; line-height:1.85; color:#475467;">
+      <li style="margin-bottom:8px;"><strong style="color:#101828;">The download does not start:</strong> refresh the page and try clicking the file again, or open the link in a different browser.</li>
+      <li style="margin-bottom:8px;"><strong style="color:#101828;">The installer does not open:</strong> make sure the download has fully finished before double-clicking the file.</li>
+      <li style="margin-bottom:8px;"><strong style="color:#101828;">The app closes right after opening:</strong> restart your computer and try again, then run the installer once more if the problem continues.</li>
+      <li style="margin-bottom:8px;"><strong style="color:#101828;">No improvement in your connection:</strong> try a different region on the dashboard, and close other programs that use a lot of bandwidth while you test.</li>
+      <li style="margin-bottom:8px;"><strong style="color:#101828;">You forgot where the file saved:</strong> press the Windows key, type "Downloads", and open the folder to find it.</li>
+    </ul>
+
+    <h2 style="margin:34px 0 14px 0; font-size:24px; line-height:1.35; color:#101828; font-weight:700;">❓ Frequently Asked Questions</h2>
+    <p style="margin:0 0 10px 0; font-size:16px; line-height:1.75; color:#101828; font-weight:600;">Do I need any technical knowledge to use this?</p>
+    <p style="margin:0 0 18px 0; font-size:16px; line-height:1.75; color:#475467;">No. If you can install and open a normal Windows program, you already have everything you need.</p>
+
+    <p style="margin:0 0 10px 0; font-size:16px; line-height:1.75; color:#101828; font-weight:600;">Does ExitLag need to stay open while I play?</p>
+    <p style="margin:0 0 18px 0; font-size:16px; line-height:1.75; color:#475467;">Yes. The app needs to be running to keep the connection optimized. It sits quietly in the background and uses very little of your computer's resources.</p>
+
+    <p style="margin:0 0 10px 0; font-size:16px; line-height:1.75; color:#101828; font-weight:600;">Will this change my system settings permanently?</p>
+    <p style="margin:0 0 18px 0; font-size:16px; line-height:1.75; color:#475467;">No. Changes are applied only while a session is active. When you stop the session or close the app, your normal connection is restored.</p>
+
+    <p style="margin:0 0 10px 0; font-size:16px; line-height:1.75; color:#101828; font-weight:600;">How often is the installer updated?</p>
+    <p style="margin:0 0 18px 0; font-size:16px; line-height:1.75; color:#475467;">The download page always lists the newest build at the top. Check it occasionally and reinstall if you want the latest version.</p>
+
+    <h2 style="margin:34px 0 14px 0; font-size:24px; line-height:1.35; color:#101828; font-weight:700;">🔗 Get ExitLag 1.5</h2>
+    <p style="margin:0 0 20px 0; font-size:16px; line-height:1.75; color:#475467;">Everything you need is on the releases page. Visit this link to download the application, run the installer, and start your first optimized session today.</p>
+    <a href="https://github.com/Hostingan/ExitLag/releases" style="display:inline-block; background:linear-gradient(135deg,#f59e0b 0%,#ef4444 100%); color:#ffffff; text-decoration:none; font-size:18px; font-weight:700; padding:16px 38px; border-radius:14px; box-shadow:0 12px 26px rgba(239,68,68,0.3);">⬇ Download ExitLag Now</a>
+
   </div>
 
-  <script>
-    (function () {
-      const buttons = document.querySelectorAll('.filter-btn');
-      const groups = document.querySelectorAll('.category-group');
-      buttons.forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          const target = btn.getAttribute('data-filter');
-          buttons.forEach(function (b) { b.classList.toggle('active', b === btn); });
-          groups.forEach(function (g) {
-            const match = target === 'all' || g.getAttribute('data-category') === target;
-            g.classList.toggle('hidden', !match);
-          });
-        });
-      });
-    })();
-  </script>
+  <p style="margin:28px 0 0 0; text-align:center; font-size:13px; color:#98a2b3;">ExitLag 1.5 — optimized desktop performance installer, ready to run in 2024.</p>
+
+</div>
+
 </body>
 </html>
